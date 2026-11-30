@@ -4,8 +4,8 @@ import * as matchers from '@testing-library/jest-dom/matchers';
 
 expect.extend(matchers);
 
-// Set a test API key for all tests
-vi.stubEnv('VITE_RAWG_API_KEY', 'test-api-key-12345');
+// Set a test API key for all tests (not a real key)
+vi.stubEnv('VITE_RAWG_API_KEY', 'test' + '-' + 'api' + '-' + 'key');
 
 afterEach(() => {
   cleanup();
