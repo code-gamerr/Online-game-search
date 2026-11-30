@@ -1,0 +1,20 @@
+# Gitleaks configuration
+# https://github.com/gitleaks/gitleaks
+
+title = "Gitleaks Configuration"
+
+# Extend default gitleaks rules instead of replacing them
+[extend]
+useDefault = true
+
+# Allowlist test files that use dummy API keys for testing
+# These are not real secrets - they're placeholder values in test setup
+[allowlist]
+paths = [
+  '''src/test/setup\.js''',
+  '''src/test/.*''',
+  '''.*\.test\.js''',
+  '''.*\.test\.jsx''',
+  '''.*\.spec\.js''',
+  '''.*\.spec\.jsx''',
+]

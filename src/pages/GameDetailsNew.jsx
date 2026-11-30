@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { gameAPI } from '../services/gameAPI';
@@ -12,11 +12,7 @@ const GameDetails = () => {
   const [error, setError] = useState(null);
   const [activeScreenshot, setActiveScreenshot] = useState(0);
 
-  useEffect(() => {
-    loadGameDetails();
-  }, [id]);
-
-  const loadGameDetails = async () => {
+  const loadGameDetails = useCallback(async () => {
     setIsLoading(true);
     setError(null);
     try {
@@ -34,7 +30,11 @@ const GameDetails = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    loadGameDetails();
+  }, [loadGameDetails]);
 
   const formatRating = (rating) => {
     return rating ? rating.toFixed(1) : 'N/A';
