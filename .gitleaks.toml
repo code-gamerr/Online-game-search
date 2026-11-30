@@ -3,13 +3,13 @@
 
 title = "Gitleaks Configuration"
 
-# Allowlist test files and test API keys
-[[rules]]
-id = "test-api-key"
-description = "Ignore test API keys in test setup files"
-regex = '''vi\.stubEnv\('VITE_RAWG_API_KEY',\s*['"].*['"]\)'''
+# Extend default gitleaks rules instead of replacing them
+[extend]
+useDefault = true
 
-[rules.allowlist]
+# Allowlist test files that use dummy API keys for testing
+# These are not real secrets - they're placeholder values in test setup
+[allowlist]
 paths = [
   '''src/test/setup\.js''',
   '''src/test/.*''',

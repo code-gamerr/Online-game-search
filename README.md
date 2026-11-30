@@ -98,7 +98,7 @@ Visit the live application: [https://YOUR_USERNAME.github.io/YOUR_REPO](https://
 
 2. The old key should be considered compromised and must be deactivated if possible
 
-> **Note**: We intentionally did not rewrite git history to preserve the repository's integrity. The exposed key is `5d04c035a6de40399caf77b961eea39e` (commit history).
+> **Note**: We intentionally did not rewrite git history to preserve the repository's integrity. The previously hardcoded RAWG key (in history before commit 61be875) must be rotated.
 
 ### 🔑 GitHub Pages Deployment & API Keys
 
