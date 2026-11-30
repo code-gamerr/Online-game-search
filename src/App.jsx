@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { useEffect } from 'react';
 import Header from './components/Header';
 import Home from './pages/Home';
@@ -20,7 +20,9 @@ function AnimatedRoutes() {
 
 function App() {
   useEffect(() => {
+    // Initialize Omnidimension widget if available
     if (window.Omnidimension) {
+      // Widget auto-initializes via script tag
     }
   }, []);
 
