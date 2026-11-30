@@ -8,7 +8,8 @@ title = "Gitleaks Configuration"
 id = "test-api-key"
 description = "Ignore test API keys in test setup files"
 regex = '''vi\.stubEnv\('VITE_RAWG_API_KEY',\s*['"].*['"]\)'''
-[[rules.allowlist]]
+
+[rules.allowlist]
 paths = [
   '''src/test/setup\.js''',
   '''src/test/.*''',
